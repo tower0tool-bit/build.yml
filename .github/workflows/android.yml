@@ -50,8 +50,12 @@ jobs:
           mkdir -p android/build
           unzip -oq "$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip" -d android/build
           test -s android/build/build.gradle
-          echo "Android build template installed:"
-          ls -la android/build | head -40
+          # Match Godot 4.3's Project > Install Android Build Template metadata.
+          printf '4.3.stable\n' > android/.build_version
+          : > android/build/.gdignore
+          test "$(cat android/.build_version)" = "4.3.stable"
+          echo "Android build template installed with version metadata:"
+          ls -la android android/build | head -50
 
       - name: Export debug APK
         run: |
