@@ -49,7 +49,7 @@ jobs:
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH="$JAVA_HOME/bin:$PATH"
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/doors-mobile-debug.apk
+          godot --headless --verbose --path . --export-debug "Android" build/doors-mobile-debug.apk
 
       - name: Verify APK
         run: |
