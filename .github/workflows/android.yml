@@ -28,6 +28,8 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
       - name: Import project
         run: godot --headless --editor --path . --quit
+      - name: Install Android build template
+        run: godot --headless --editor --path . --install-android-build-template
       - name: Export debug APK
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
