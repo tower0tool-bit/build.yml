@@ -71,7 +71,7 @@ jobs:
         run: |
           set -eux
           test -s build/doors-mobile-debug.apk
-          file build/doors-mobile-debug.apk
+          ls -lh build/doors-mobile-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
